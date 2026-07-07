@@ -45,14 +45,36 @@ function onImageError() {
         </ul>
 
         <p class="intro-links">
-          <template v-for="(link, index) in profile.links" :key="link.label">
+          <template v-for="(link, index) in profile.links" :key="`${link.label}-${index}`">
+            <span
+              v-if="link.type === 'plain'"
+              class="intro-link intro-link-plain"
+            >{{ link.label }}</span>
+
             <a
+              v-else-if="link.type === 'icon' && link.url && link.icon"
+              :href="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="intro-icon-link"
+              :aria-label="link.ariaLabel ?? link.label"
+            >
+              <img
+                :src="link.icon"
+                :alt="link.label"
+                class="intro-link-icon"
+              />
+            </a>
+
+            <a
+              v-else-if="link.url"
               :href="link.url"
               target="_blank"
               rel="noopener noreferrer"
               class="intro-link"
             >{{ link.label }}</a>
-            <span v-if="index < profile.links.length - 1" class="intro-link-sep"> / </span>
+
+            <span v-if="index < profile.links.length - 1" class="intro-link-sep">/</span>
           </template>
         </p>
       </div>

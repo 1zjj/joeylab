@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import SectionHeader from '@/components/SectionHeader.vue'
 import { assets } from '@/data/assets'
 
-const imageErrors = ref<Record<number, boolean>>({})
+const duplicatedAssets = computed(() => [...assets, ...assets])
 
-function onImageError(index: number) {
-  imageErrors.value[index] = true
+const imageErrors = ref<Record<string, boolean>>({})
+
+function onImageError(key: string) {
+  imageErrors.value[key] = true
 }
 </script>
 
@@ -14,29 +16,38 @@ function onImageError(index: number) {
   <section class="lab-section">
     <SectionHeader title="Assets" />
 
-    <div class="assets-grid">
-      <article v-for="(asset, index) in assets" :key="asset.name" class="asset-card">
-        <div class="asset-media">
-          <img
-            v-if="asset.image && !imageErrors[index]"
-            :src="asset.image"
-            :alt="asset.name"
-            class="asset-image"
-            @error="onImageError(index)"
-          />
-          <div
-            v-else
-            class="asset-image-placeholder placeholder-box placeholder-media muted-text"
+    <div class="assets-carousel">
+      <div class="assets-track-wrap">
+        <div class="assets-track">
+          <article
+            v-for="(asset, index) in duplicatedAssets"
+            :key="`${asset.name}-${index}`"
+            class="asset-card"
           >
-            {{ asset.mediaLabel ?? 'Media preview' }}
-          </div>
-        </div>
+            <div class="asset-media">
+              <img
+                v-if="asset.image && !imageErrors[`${asset.name}-${index}`]"
+                :src="asset.image"
+                :alt="asset.name"
+                class="asset-image"
+                loading="lazy"
+                @error="onImageError(`${asset.name}-${index}`)"
+              />
+              <div
+                v-else
+                class="asset-image-placeholder placeholder-box placeholder-media muted-text"
+              >
+                {{ asset.mediaLabel ?? 'Media preview' }}
+              </div>
+            </div>
 
-        <div class="asset-body">
-          <h3 class="asset-name">{{ asset.name }}</h3>
-          <p class="asset-description">{{ asset.description }}</p>
+            <div class="asset-body">
+              <h3 class="asset-name">{{ asset.name }}</h3>
+              <p class="asset-description">{{ asset.description }}</p>
+            </div>
+          </article>
         </div>
-      </article>
+      </div>
     </div>
   </section>
 </template>

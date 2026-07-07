@@ -6,18 +6,21 @@ const props = defineProps<{
   item: ResearchItem
 }>()
 
-const videoRef = ref<HTMLVideoElement | null>(null)
 const previewError = ref(false)
 const videoError = ref(false)
-const isHovering = ref(false)
 
 const hasVideo = computed(() => Boolean(props.item.demoVideo?.trim()))
 
-const mediaLabel = computed(() => props.item.mediaLabel ?? 'Media preview')
+const showVideo = computed(() => hasVideo.value && !videoError.value)
 
 const showPreview = computed(
-  () => Boolean(props.item.previewImage?.trim()) && !previewError.value,
+  () =>
+    !showVideo.value &&
+    Boolean(props.item.previewImage?.trim()) &&
+    !previewError.value,
 )
+
+const mediaLabel = computed(() => props.item.mediaLabel ?? 'Media preview')
 
 function onPreviewError() {
   previewError.value = true
@@ -25,73 +28,38 @@ function onPreviewError() {
 
 function onVideoError() {
   videoError.value = true
-  isHovering.value = false
-}
-
-function onMouseEnter() {
-  if (!hasVideo.value || videoError.value) return
-
-  isHovering.value = true
-  const video = videoRef.value
-  if (!video) return
-
-  video.currentTime = 0
-  void video.play().catch(() => {
-    videoError.value = true
-    isHovering.value = false
-  })
-}
-
-function onMouseLeave() {
-  isHovering.value = false
-  const video = videoRef.value
-  if (!video) return
-
-  video.pause()
-  video.currentTime = 0
 }
 </script>
 
 <template>
   <article class="research-item">
-    <div
-      class="research-media"
-      @mouseenter="onMouseEnter"
-      @mouseleave="onMouseLeave"
-    >
+    <div class="research-media">
+      <video
+        v-if="showVideo"
+        class="research-video research-video--direct"
+        :src="item.demoVideo"
+        :poster="item.previewImage"
+        autoplay
+        muted
+        playsinline
+        loop
+        preload="metadata"
+        @error="onVideoError"
+      />
+
       <img
-        v-if="showPreview"
+        v-else-if="showPreview"
         :src="item.previewImage"
         :alt="`${item.title} preview`"
         class="research-poster"
-        :class="{ 'research-poster--hidden': isHovering && hasVideo && !videoError }"
         @error="onPreviewError"
       />
+
       <div
         v-else
         class="research-media-placeholder placeholder-media muted-text"
       >
         {{ mediaLabel }}
-      </div>
-
-      <video
-        v-if="hasVideo"
-        ref="videoRef"
-        class="research-video"
-        :class="{ 'research-video--visible': isHovering && !videoError }"
-        :src="item.demoVideo"
-        muted
-        playsinline
-        loop
-        preload="none"
-        @error="onVideoError"
-      />
-
-      <div
-        v-if="hasVideo && videoError"
-        class="research-media-caption muted-text"
-      >
-        Demo preview
       </div>
     </div>
 

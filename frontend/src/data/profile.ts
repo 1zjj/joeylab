@@ -1,6 +1,11 @@
+import { mediaPath } from '@/utils/mediaPath'
+
 export interface ProfileLink {
   label: string
-  url: string
+  url?: string
+  type?: 'text' | 'icon' | 'plain'
+  icon?: string
+  ariaLabel?: string
 }
 
 export interface Profile {
@@ -18,7 +23,7 @@ export interface Profile {
 export const profile: Profile = {
   labName: "Joey's Lab",
   name: 'Zhengyi Chen',
-  title: 'Principal Investigator / Assistant Professor',
+  title: 'Principal Investigator / Professor',
   description:
     "Joey's Lab explores intelligent robotics for future infrastructure, focusing on autonomous navigation, dexterous manipulation, multi-agent collaboration, and foundation-model-driven infrastructure intelligence.",
   researchDirections: [
@@ -27,11 +32,29 @@ export const profile: Profile = {
     'Foundation-Model-Driven Infrastructure Governance',
   ],
   links: [
-    { label: 'Email', url: '#' },
-    { label: 'GitHub', url: '#' },
-    { label: 'LinkedIn', url: '#' },
-    { label: 'Google Scholar', url: '#' },
-    { label: 'CV', url: '#' },
+    {
+      label: 'zhengyi.chen[at]seu.edu.cn',
+      type: 'plain',
+    },
+    {
+      label: 'LinkedIn',
+      type: 'icon',
+      url: 'https://www.linkedin.com/in/zhengyi-chen/',
+      icon: mediaPath('media/icons/linkedin.webp'),
+      ariaLabel: 'LinkedIn profile',
+    },
+    {
+      label: 'Google Scholar',
+      type: 'icon',
+      url: 'https://scholar.google.com/citations?user=NC8PZVQAAAAJ&hl=zh-CN',
+      icon: mediaPath('media/icons/google-scholar.svg'),
+      ariaLabel: 'Google Scholar profile',
+    },
+    {
+      label: 'CV',
+      type: 'text',
+      url: '#',
+    },
   ],
   image: '/placeholders/pi-placeholder.jpg',
   imageAlt: 'Zhengyi Chen',

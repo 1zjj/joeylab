@@ -5,18 +5,18 @@ export interface MentoringMember {
 
 export const mentoring: MentoringMember[] = [
   {
-    name: 'Student A',
+    name: 'Shiji Sun',
     detail:
       'PhD Student, research interests: semantic navigation and spatial intelligence.',
   },
   {
-    name: 'Student B',
+    name: 'Sizhe Zheng',
     detail:
-      'Master Student, research interests: robotic manipulation and motion planning.',
+      'PhD Student, research interests: robotic manipulation and motion planning.',
   },
   {
-    name: 'Student C',
+    name: 'Junjie Zhu',
     detail:
-      'Research Assistant, research interests: digital twin and robotic simulation.',
+      'Research Assistant, research interests: Industrial robotic arms.',
   },
 ]
