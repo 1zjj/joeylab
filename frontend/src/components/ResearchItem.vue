@@ -27,15 +27,6 @@ const showPreview = computed(
 
 const mediaLabel = computed(() => props.item.mediaLabel ?? 'Media preview')
 
-function onPreviewError() {
-  previewError.value = true
-}
-
-function onVideoError() {
-  videoError.value = true
-  playBlocked.value = false
-}
-
 async function tryPlayVideo() {
   if (!showVideo.value) return
 
@@ -56,33 +47,41 @@ async function tryPlayVideo() {
   }
 }
 
-function stopVideo() {
+function pauseVideo() {
   const video = videoRef.value
   if (!video) return
-
   video.pause()
+}
+
+function onPreviewError() {
+  previewError.value = true
+}
+
+function onVideoError() {
+  videoError.value = true
+  playBlocked.value = false
 }
 
 function onMediaTap() {
   void tryPlayVideo()
 }
 
-onMounted(() => {
-  if (showVideo.value) {
-    void tryPlayVideo()
-  }
+onMounted(async () => {
+  void tryPlayVideo()
+
+  await nextTick()
 
   observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
           void tryPlayVideo()
         } else if (!entry.isIntersecting) {
-          stopVideo()
+          pauseVideo()
         }
       }
     },
-    { threshold: [0, 0.35, 0.6] },
+    { threshold: [0, 0.25, 0.5, 0.75] },
   )
 
   if (mediaRef.value) {
@@ -93,17 +92,14 @@ onMounted(() => {
 onBeforeUnmount(() => {
   observer?.disconnect()
   observer = null
-  stopVideo()
+  pauseVideo()
 })
 
-watch(
-  () => props.item.demoVideo,
-  () => {
-    if (showVideo.value) {
-      void tryPlayVideo()
-    }
-  },
-)
+watch(showVideo, (value) => {
+  if (value) {
+    void tryPlayVideo()
+  }
+})
 </script>
 
 <template>
@@ -123,7 +119,7 @@ watch(
         muted
         playsinline
         loop
-        preload="metadata"
+        preload="auto"
         @canplay="tryPlayVideo"
         @loadedmetadata="tryPlayVideo"
         @error="onVideoError"
@@ -145,7 +141,7 @@ watch(
       </div>
 
       <button
-        v-if="playBlocked"
+        v-if="showVideo && playBlocked"
         type="button"
         class="research-video-play-hint"
         @click.stop="onMediaTap"

@@ -347,9 +347,11 @@
 
   .research-video-play-hint {
     position: absolute;
-    inset: auto 10px 10px auto;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
     border: 1px solid rgba(35, 38, 42, 0.16);
-    background: rgba(251, 251, 249, 0.9);
+    background: rgba(251, 251, 249, 0.92);
     color: var(--color-lab-text);
     font: inherit;
     font-size: 11px;
