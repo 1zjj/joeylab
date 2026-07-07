@@ -334,6 +334,7 @@
     overflow: hidden;
     background: rgba(35, 38, 42, 0.06);
     border: 1px solid rgba(35, 38, 42, 0.12);
+    cursor: pointer;
   }
 
   .research-poster,
@@ -342,6 +343,23 @@
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+
+  .research-video-play-hint {
+    position: absolute;
+    inset: auto 10px 10px auto;
+    border: 1px solid rgba(35, 38, 42, 0.16);
+    background: rgba(251, 251, 249, 0.9);
+    color: var(--color-lab-text);
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.4;
+    padding: 4px 7px;
+    cursor: pointer;
+  }
+
+  .research-video-play-hint:hover {
+    border-color: rgba(35, 38, 42, 0.28);
   }
 
   .research-media-placeholder {
