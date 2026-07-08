@@ -8,8 +8,10 @@ const props = defineProps<{
 
 const mediaRef = ref<HTMLElement | null>(null)
 const videoRef = ref<HTMLVideoElement | null>(null)
+const isTouchDevice = ref(false)
 const previewError = ref(false)
 const videoError = ref(false)
+const mobileAnimationError = ref(false)
 const playBlocked = ref(false)
 
 let observer: IntersectionObserver | null = null
@@ -18,8 +20,19 @@ const hasVideo = computed(() => Boolean(props.item.demoVideo?.trim()))
 
 const showVideo = computed(() => hasVideo.value && !videoError.value)
 
+const hasMobileAnimation = computed(
+  () =>
+    Boolean(props.item.mobileAnimation?.trim()) &&
+    !mobileAnimationError.value,
+)
+
+const useMobileAnimation = computed(
+  () => isTouchDevice.value && hasMobileAnimation.value,
+)
+
 const showPreview = computed(
   () =>
+    !useMobileAnimation.value &&
     !showVideo.value &&
     Boolean(props.item.previewImage?.trim()) &&
     !previewError.value,
@@ -28,7 +41,7 @@ const showPreview = computed(
 const mediaLabel = computed(() => props.item.mediaLabel ?? 'Media preview')
 
 async function tryPlayVideo() {
-  if (!showVideo.value) return
+  if (!showVideo.value || useMobileAnimation.value) return
 
   await nextTick()
 
@@ -62,15 +75,16 @@ function onVideoError() {
   playBlocked.value = false
 }
 
+function onMobileAnimationError() {
+  mobileAnimationError.value = true
+}
+
 function onMediaTap() {
+  if (useMobileAnimation.value) return
   void tryPlayVideo()
 }
 
-onMounted(async () => {
-  void tryPlayVideo()
-
-  await nextTick()
-
+function setupVideoObserver() {
   observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -87,6 +101,17 @@ onMounted(async () => {
   if (mediaRef.value) {
     observer.observe(mediaRef.value)
   }
+}
+
+onMounted(async () => {
+  isTouchDevice.value = window.matchMedia('(hover: none), (pointer: coarse)').matches
+
+  await nextTick()
+
+  if (!useMobileAnimation.value) {
+    void tryPlayVideo()
+    setupVideoObserver()
+  }
 })
 
 onBeforeUnmount(() => {
@@ -96,8 +121,23 @@ onBeforeUnmount(() => {
 })
 
 watch(showVideo, (value) => {
-  if (value) {
+  if (value && !useMobileAnimation.value) {
     void tryPlayVideo()
+  }
+})
+
+watch(useMobileAnimation, (value) => {
+  if (value) {
+    observer?.disconnect()
+    observer = null
+    pauseVideo()
+    playBlocked.value = false
+    return
+  }
+
+  if (showVideo.value && !observer) {
+    void tryPlayVideo()
+    setupVideoObserver()
   }
 })
 </script>
@@ -109,8 +149,16 @@ watch(showVideo, (value) => {
       class="research-media"
       @click="onMediaTap"
     >
+      <img
+        v-if="useMobileAnimation"
+        :src="item.mobileAnimation"
+        :alt="`${item.title} demo animation`"
+        class="research-poster research-mobile-animation"
+        @error="onMobileAnimationError"
+      />
+
       <video
-        v-if="showVideo"
+        v-else-if="showVideo"
         ref="videoRef"
         class="research-video research-video--direct"
         :src="item.demoVideo"
@@ -141,7 +189,7 @@ watch(showVideo, (value) => {
       </div>
 
       <button
-        v-if="showVideo && playBlocked"
+        v-if="showVideo && playBlocked && !useMobileAnimation"
         type="button"
         class="research-video-play-hint"
         @click.stop="onMediaTap"

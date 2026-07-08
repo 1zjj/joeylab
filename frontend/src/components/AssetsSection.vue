@@ -1,15 +1,100 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import SectionHeader from '@/components/SectionHeader.vue'
 import { assets } from '@/data/assets'
 
-const duplicatedAssets = computed(() => [...assets, ...assets])
-
+const trackWrapRef = ref<HTMLElement | null>(null)
+const repeatedAssets = computed(() => [...assets, ...assets, ...assets])
 const imageErrors = ref<Record<string, boolean>>({})
+
+let animationFrameId = 0
+let resumeTimer: number | undefined
+let segmentWidth = 0
+let isUserInteracting = false
 
 function onImageError(key: string) {
   imageErrors.value[key] = true
 }
+
+function measureSegmentWidth() {
+  const container = trackWrapRef.value
+  if (!container) return
+
+  const totalScrollableWidth = container.scrollWidth
+  segmentWidth = totalScrollableWidth / 3
+
+  if (segmentWidth > 0) {
+    container.scrollLeft = segmentWidth
+  }
+}
+
+function normalizeScrollPosition() {
+  const container = trackWrapRef.value
+  if (!container || segmentWidth <= 0) return
+
+  if (container.scrollLeft < segmentWidth * 0.5) {
+    container.scrollLeft += segmentWidth
+  } else if (container.scrollLeft > segmentWidth * 1.5) {
+    container.scrollLeft -= segmentWidth
+  }
+}
+
+function autoScroll() {
+  const container = trackWrapRef.value
+
+  if (container && !isUserInteracting && segmentWidth > 0) {
+    container.scrollLeft += 0.35
+    normalizeScrollPosition()
+  }
+
+  animationFrameId = window.requestAnimationFrame(autoScroll)
+}
+
+function pauseAutoScroll() {
+  isUserInteracting = true
+
+  if (resumeTimer) {
+    window.clearTimeout(resumeTimer)
+    resumeTimer = undefined
+  }
+}
+
+function scheduleResumeAutoScroll() {
+  if (resumeTimer) {
+    window.clearTimeout(resumeTimer)
+  }
+
+  resumeTimer = window.setTimeout(() => {
+    isUserInteracting = false
+    normalizeScrollPosition()
+  }, 900)
+}
+
+function onManualScroll() {
+  normalizeScrollPosition()
+}
+
+function onResize() {
+  measureSegmentWidth()
+}
+
+onMounted(async () => {
+  await nextTick()
+  measureSegmentWidth()
+  animationFrameId = window.requestAnimationFrame(autoScroll)
+  window.addEventListener('resize', onResize)
+})
+
+onBeforeUnmount(() => {
+  window.cancelAnimationFrame(animationFrameId)
+
+  if (resumeTimer) {
+    window.clearTimeout(resumeTimer)
+    resumeTimer = undefined
+  }
+
+  window.removeEventListener('resize', onResize)
+})
 </script>
 
 <template>
@@ -17,10 +102,21 @@ function onImageError(key: string) {
     <SectionHeader title="Assets" />
 
     <div class="assets-carousel">
-      <div class="assets-track-wrap">
+      <div
+        ref="trackWrapRef"
+        class="assets-track-wrap"
+        @scroll="onManualScroll"
+        @pointerdown="pauseAutoScroll"
+        @pointerup="scheduleResumeAutoScroll"
+        @pointercancel="scheduleResumeAutoScroll"
+        @mouseenter="pauseAutoScroll"
+        @mouseleave="scheduleResumeAutoScroll"
+        @touchstart.passive="pauseAutoScroll"
+        @touchend.passive="scheduleResumeAutoScroll"
+      >
         <div class="assets-track">
           <article
-            v-for="(asset, index) in duplicatedAssets"
+            v-for="(asset, index) in repeatedAssets"
             :key="`${asset.name}-${index}`"
             class="asset-card"
           >

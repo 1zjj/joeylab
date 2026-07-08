@@ -14,7 +14,7 @@ function onImageError() {
     <div class="intro-grid">
       <p class="intro-lab-name">{{ profile.labName }}</p>
       <h1 class="intro-name">{{ profile.name }}</h1>
-      <p class="intro-title">{{ profile.title }}</p>
+      <p v-if="profile.title" class="intro-title">{{ profile.title }}</p>
 
       <div class="intro-image-wrap">
         <img
@@ -36,13 +36,59 @@ function onImageError() {
       </div>
 
       <div class="intro-body">
-        <p class="intro-description">{{ profile.description }}</p>
+        <div class="intro-bio">
+          <template v-for="(block, blockIndex) in profile.bioBlocks" :key="blockIndex">
+            <p v-if="block.type === 'paragraph'" class="intro-description">
+              <template
+                v-for="(segment, segmentIndex) in block.segments"
+                :key="segmentIndex"
+              >
+                <span v-if="segment.type === 'text'">{{ segment.text }}</span>
 
-        <ul class="intro-directions">
-          <li v-for="(direction, index) in profile.researchDirections" :key="index">
-            {{ index + 1 }}. {{ direction }}
-          </li>
-        </ul>
+                <strong
+                  v-else-if="segment.type === 'strong'"
+                  class="intro-strong"
+                >{{ segment.text }}</strong>
+
+                <a
+                  v-else-if="segment.type === 'link'"
+                  :href="segment.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="intro-text-link"
+                >{{ segment.text }}</a>
+              </template>
+            </p>
+
+            <p
+              v-else-if="block.type === 'bullet'"
+              class="intro-description intro-bullet"
+            >
+              <span class="intro-bullet-marker">•</span>
+              <span class="intro-bullet-content">
+                <template
+                  v-for="(segment, segmentIndex) in block.segments"
+                  :key="segmentIndex"
+                >
+                  <span v-if="segment.type === 'text'">{{ segment.text }}</span>
+
+                  <strong
+                    v-else-if="segment.type === 'strong'"
+                    class="intro-strong"
+                  >{{ segment.text }}</strong>
+
+                  <a
+                    v-else-if="segment.type === 'link'"
+                    :href="segment.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="intro-text-link"
+                  >{{ segment.text }}</a>
+                </template>
+              </span>
+            </p>
+          </template>
+        </div>
 
         <p class="intro-links">
           <template v-for="(link, index) in profile.links" :key="`${link.label}-${index}`">

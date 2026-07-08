@@ -99,7 +99,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px;
     grid-template-areas:
-      "lab-name photo"
+      "lab-name ."
       "name     photo"
       "title    photo"
       "body     photo";
@@ -143,26 +143,53 @@
     grid-area: body;
     min-width: 0;
     text-align: left;
+    margin-top: 26px;
   }
 
   .intro-description {
-    margin: 18px 0 22px;
+    margin: 0;
+    line-height: 1.72;
     overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
-  .intro-directions {
-    margin: 0 0 20px;
-    padding-left: 0;
-    list-style: none;
+  .intro-bio {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 0;
   }
 
-  .intro-directions li {
-    margin-bottom: 6px;
-    overflow-wrap: anywhere;
+  .intro-strong {
+    font-weight: 700;
+    color: inherit;
+    text-decoration: none;
   }
 
-  .intro-directions li:last-child {
-    margin-bottom: 0;
+  .intro-text-link {
+    color: rgba(35, 38, 42, 0.68);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .intro-text-link:hover {
+    color: var(--color-lab-link);
+  }
+
+  .intro-bullet {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 10px;
+    margin-left: 0;
+  }
+
+  .intro-bullet-marker {
+    color: rgba(35, 38, 42, 0.72);
+  }
+
+  .intro-bullet-content {
+    min-width: 0;
   }
 
   .intro-links {
@@ -170,7 +197,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 0;
-    margin: 0;
+    margin: 10px 0 0;
     line-height: 1.72;
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -219,7 +246,9 @@
     width: 300px;
     max-width: 100%;
     justify-self: end;
+    align-self: start;
     min-width: 0;
+    margin-top: 0;
   }
 
   .intro-image {
@@ -338,7 +367,8 @@
   }
 
   .research-poster,
-  .research-video {
+  .research-video,
+  .research-mobile-animation {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -463,6 +493,13 @@
     overflow-y: hidden;
     scrollbar-width: none;
     min-width: 0;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    cursor: grab;
+  }
+
+  .assets-track-wrap:active {
+    cursor: grabbing;
   }
 
   .assets-track-wrap::-webkit-scrollbar {
@@ -473,12 +510,7 @@
     display: flex;
     gap: 18px;
     width: max-content;
-    animation: assets-marquee 48s linear infinite;
-    will-change: transform;
-  }
-
-  .assets-track:hover {
-    animation-play-state: paused;
+    will-change: scroll-position;
   }
 
   .asset-card {
@@ -589,7 +621,8 @@
     width: 100%;
     max-width: 260px;
     justify-self: start;
-    margin: 14px 0 12px;
+    margin: 0 0 12px;
+    margin-top: 0;
   }
 
   .intro-image,
@@ -597,17 +630,12 @@
     max-width: 260px;
   }
 
-  .intro-description {
+  .intro-body {
     margin-top: 0;
-    margin-bottom: 18px;
   }
 
-  .intro-directions {
-    margin-bottom: 16px;
-  }
-
-  .intro-directions li {
-    margin-bottom: 4px;
+  .intro-bio {
+    margin-top: 0;
   }
 
   .intro-section + .lab-section {
@@ -751,18 +779,8 @@
   }
 }
 
-@keyframes assets-marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .assets-track {
-    animation: none;
+  .assets-track-wrap {
+    scroll-behavior: auto;
   }
 }

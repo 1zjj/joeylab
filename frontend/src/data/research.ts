@@ -14,6 +14,7 @@ export interface ResearchItem {
   description: string
   previewImage?: string
   demoVideo?: string
+  mobileAnimation?: string
   mediaLabel?: string
 }
 
@@ -52,6 +53,7 @@ export const research: ResearchItem[] = [
       'A coordinated planning and control project for a gantry-based dual-arm KUKA construction robot system with 18-axis motion.',
     previewImage: mediaPath('media/images/research/kuka-construction-800.webp'),
     demoVideo: mediaPath('media/videos/research/kuka-construction-demo.mp4'),
+    mobileAnimation: mediaPath('media/images/research/kuka-construction-demo-mobile.webp'),
     mediaLabel: 'Media preview',
   },
   {
@@ -68,8 +70,9 @@ export const research: ResearchItem[] = [
     ],
     description:
       'A manipulation project focusing on robotic arm control, manipulation primitives, task execution, and future integration with vision-language models.',
-    previewImage: mediaPath('placeholders/research-arm.jpg'),
-    demoVideo: '',
+    previewImage: mediaPath('media/images/research/robotic-manipulation-poster.webp'),
+    demoVideo: mediaPath('media/videos/research/robotic-manipulation-demo.mp4'),
+    mobileAnimation: mediaPath('media/images/research/robotic-manipulation-demo-mobile.webp'),
     mediaLabel: 'Media preview',
   },
 ]
