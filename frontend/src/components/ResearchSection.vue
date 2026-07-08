@@ -6,7 +6,7 @@ import { research } from '@/data/research'
 
 <template>
   <section class="lab-section">
-    <SectionHeader title="Research" />
+    <SectionHeader title="Selected Research" />
 
     <div class="research-list">
       <ResearchItem v-for="item in research" :key="item.id" :item="item" />
