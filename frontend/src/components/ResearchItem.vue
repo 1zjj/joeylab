@@ -8,32 +8,37 @@ const props = defineProps<{
 
 const mediaRef = ref<HTMLElement | null>(null)
 const videoRef = ref<HTMLVideoElement | null>(null)
-const isTouchDevice = ref(false)
+const isMobile = ref(false)
 const shouldLoadVideo = ref(false)
 const previewError = ref(false)
 const videoError = ref(false)
-const mobileAnimationError = ref(false)
 const playBlocked = ref(false)
 
 let observer: IntersectionObserver | null = null
 
-const hasVideo = computed(() => Boolean(props.item.demoVideo?.trim()))
+function detectMobile() {
+  isMobile.value =
+    window.innerWidth <= 768 ||
+    window.matchMedia('(hover: none), (pointer: coarse)').matches
+}
+
+const selectedVideo = computed(() => {
+  const desktop = props.item.desktopVideo?.trim() ?? ''
+  const mobile = props.item.mobileVideo?.trim() ?? ''
+
+  if (isMobile.value) {
+    return mobile || desktop
+  }
+
+  return desktop
+})
+
+const hasVideo = computed(() => Boolean(selectedVideo.value))
 
 const showVideo = computed(() => hasVideo.value && !videoError.value)
 
-const hasMobileAnimation = computed(
-  () =>
-    Boolean(props.item.mobileAnimation?.trim()) &&
-    !mobileAnimationError.value,
-)
-
-const useMobileAnimation = computed(
-  () => isTouchDevice.value && hasMobileAnimation.value,
-)
-
 const showPosterBeforeVideo = computed(
   () =>
-    !useMobileAnimation.value &&
     showVideo.value &&
     !shouldLoadVideo.value &&
     Boolean(props.item.previewImage?.trim()) &&
@@ -42,7 +47,6 @@ const showPosterBeforeVideo = computed(
 
 const showPreview = computed(
   () =>
-    !useMobileAnimation.value &&
     !showVideo.value &&
     Boolean(props.item.previewImage?.trim()) &&
     !previewError.value,
@@ -51,7 +55,7 @@ const showPreview = computed(
 const mediaLabel = computed(() => props.item.mediaLabel ?? 'Media preview')
 
 async function tryPlayVideo() {
-  if (!showVideo.value || useMobileAnimation.value || !shouldLoadVideo.value) return
+  if (!showVideo.value || !shouldLoadVideo.value) return
 
   await nextTick()
 
@@ -85,13 +89,7 @@ function onVideoError() {
   playBlocked.value = false
 }
 
-function onMobileAnimationError() {
-  mobileAnimationError.value = true
-}
-
 function onMediaTap() {
-  if (useMobileAnimation.value) return
-
   if (showVideo.value && !shouldLoadVideo.value) {
     shouldLoadVideo.value = true
   }
@@ -119,45 +117,40 @@ function setupVideoObserver() {
   }
 }
 
+function onResize() {
+  detectMobile()
+}
+
 onMounted(async () => {
-  isTouchDevice.value = window.matchMedia('(hover: none), (pointer: coarse)').matches
+  detectMobile()
+  window.addEventListener('resize', onResize)
 
   await nextTick()
-
-  if (!useMobileAnimation.value) {
-    setupVideoObserver()
-  }
+  setupVideoObserver()
 })
 
 onBeforeUnmount(() => {
   observer?.disconnect()
   observer = null
   pauseVideo()
+  window.removeEventListener('resize', onResize)
 })
 
 watch(showVideo, (value) => {
-  if (value && !useMobileAnimation.value && shouldLoadVideo.value) {
+  if (value && shouldLoadVideo.value) {
     void tryPlayVideo()
   }
 })
 
 watch(shouldLoadVideo, (value) => {
-  if (value && showVideo.value && !useMobileAnimation.value) {
+  if (value && showVideo.value) {
     void tryPlayVideo()
   }
 })
 
-watch(useMobileAnimation, (value) => {
-  if (value) {
-    observer?.disconnect()
-    observer = null
-    pauseVideo()
-    playBlocked.value = false
-    return
-  }
-
-  if (showVideo.value && !observer) {
-    setupVideoObserver()
+watch(isMobile, () => {
+  if (showVideo.value && shouldLoadVideo.value) {
+    void tryPlayVideo()
   }
 })
 </script>
@@ -169,19 +162,11 @@ watch(useMobileAnimation, (value) => {
       class="research-media"
       @click="onMediaTap"
     >
-      <img
-        v-if="useMobileAnimation"
-        :src="item.mobileAnimation"
-        :alt="`${item.title} demo animation`"
-        class="research-poster research-mobile-animation"
-        @error="onMobileAnimationError"
-      />
-
       <video
-        v-else-if="showVideo && shouldLoadVideo"
+        v-if="showVideo && shouldLoadVideo"
         ref="videoRef"
         class="research-video research-video--direct"
-        :src="item.demoVideo"
+        :src="selectedVideo"
         :poster="item.previewImage"
         autoplay
         muted
@@ -209,7 +194,7 @@ watch(useMobileAnimation, (value) => {
       </div>
 
       <button
-        v-if="showVideo && playBlocked && !useMobileAnimation"
+        v-if="showVideo && playBlocked"
         type="button"
         class="research-video-play-hint"
         @click.stop="onMediaTap"

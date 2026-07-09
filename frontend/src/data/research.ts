@@ -13,8 +13,8 @@ export interface ResearchItem {
   links: ResearchLink[]
   description: string
   previewImage?: string
-  demoVideo?: string
-  mobileAnimation?: string
+  desktopVideo?: string
+  mobileVideo?: string
   mediaLabel?: string
 }
 
@@ -34,7 +34,8 @@ export const research: ResearchItem[] = [
     description:
       'A research prototype exploring semantic mapping, visual grounding, LiDAR-camera fusion, and navigation in construction-like environments.',
     previewImage: mediaPath('placeholders/research-semantic.jpg'),
-    demoVideo: '',
+    desktopVideo: '',
+    mobileVideo: '',
     mediaLabel: 'Media preview',
   },
   {
@@ -52,8 +53,8 @@ export const research: ResearchItem[] = [
     description:
       'A coordinated planning and control project for a gantry-based dual-arm KUKA construction robot system with 18-axis motion.',
     previewImage: mediaPath('media/images/research/kuka-construction-800.webp'),
-    demoVideo: mediaPath('media/videos/research/kuka-construction-demo.mp4'),
-    mobileAnimation: mediaPath('media/images/research/kuka-construction-demo-mobile.webp'),
+    desktopVideo: mediaPath('media/videos/research/kuka-construction-demo.mp4'),
+    mobileVideo: mediaPath('media/videos/research/kuka-construction-demo-mobile.mp4'),
     mediaLabel: 'Media preview',
   },
   {
@@ -71,8 +72,8 @@ export const research: ResearchItem[] = [
     description:
       'A manipulation project focusing on robotic arm control, manipulation primitives, task execution, and future integration with vision-language models.',
     previewImage: mediaPath('media/images/research/robotic-manipulation-poster.webp'),
-    demoVideo: mediaPath('media/videos/research/robotic-manipulation-demo.mp4'),
-    mobileAnimation: mediaPath('media/images/research/robotic-manipulation-demo-mobile.webp'),
+    desktopVideo: mediaPath('media/videos/research/robotic-manipulation-demo.mp4'),
+    mobileVideo: mediaPath('media/videos/research/robotic-manipulation-demo-mobile.mp4'),
     mediaLabel: 'Media preview',
   },
 ]
