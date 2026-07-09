@@ -1,0 +1,18 @@
+status,type,size,size_bytes,path,referenced_by
+UNUSED,mp4,206.2 KB,211110,public/media/videos/research/kuka-construction-demo-mobile.mp4,
+USED,svg,2.4 KB,2469,public/media/icons/google-scholar.svg,src/data/profile.ts
+USED,webp,25.6 KB,26174,public/media/icons/linkedin.webp,src/data/profile.ts
+USED,webp,17.5 KB,17922,public/media/images/assets/asset-bambu-lab.webp,src/data/assets.ts
+USED,webp,162.7 KB,166574,public/media/images/assets/asset-kuka.webp,src/data/assets.ts
+USED,webp,66.8 KB,68448,public/media/images/assets/asset-mobile-robot.webp,src/data/assets.ts
+USED,webp,18.4 KB,18798,public/media/images/assets/asset-robotic-arm.webp,src/data/assets.ts
+USED,webp,29.2 KB,29940,public/media/images/assets/asset-sensors.webp,src/data/assets.ts
+USED,webp,53.6 KB,54844,public/media/images/assets/asset-unitree-go2.webp,src/data/assets.ts
+USED,jpg,3.5 MB,3704393,public/media/images/profile/zhengyi-chen.jpg,src/data/profile.ts
+USED,webp,78.1 KB,79988,public/media/images/research/kuka-construction-800.webp,src/data/research.ts
+USED,webp,1.1 MB,1166390,public/media/images/research/kuka-construction-demo-mobile.webp,src/data/research.ts
+USED,webp,526.5 KB,539180,public/media/images/research/robotic-manipulation-demo-mobile.webp,src/data/research.ts
+USED,webp,13.1 KB,13364,public/media/images/research/robotic-manipulation-poster.webp,src/data/research.ts
+USED,mp4,594.3 KB,608572,public/media/videos/research/kuka-construction-demo.mp4,src/data/research.ts
+USED,mp4,358.6 KB,367172,public/media/videos/research/robotic-manipulation-demo.mp4,src/data/research.ts
+USED,svg,1.4 KB,1448,public/vite.svg,index.html
