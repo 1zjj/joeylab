@@ -192,6 +192,39 @@
     min-width: 0;
   }
 
+  /* Section 2 — Interests */
+  .interests-section {
+    width: 100%;
+  }
+
+  .interests-body {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .interests-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: none;
+  }
+
+  .interests-paragraph {
+    margin: 0;
+    line-height: 1.72;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: none;
+  }
+
+  .interests-bullet {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 10px;
+    margin-left: 0;
+  }
+
   .intro-links {
     display: flex;
     align-items: center;

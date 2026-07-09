@@ -42,6 +42,7 @@ export interface Profile {
   description: string
   researchDirections: string[]
   bioBlocks: ProfileBioBlock[]
+  interestsBlocks: ProfileBioBlock[]
   links: ProfileLink[]
   image?: string
   imageAlt?: string
@@ -150,6 +151,8 @@ export const profile: Profile = {
         },
       ],
     },
+  ],
+  interestsBlocks: [
     {
       type: 'paragraph',
       segments: [

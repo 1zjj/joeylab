@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import RichTextBlocks from '@/components/RichTextBlocks.vue'
 import { profile } from '@/data/profile'
 
 const imageError = ref(false)
@@ -36,59 +37,10 @@ function onImageError() {
       </div>
 
       <div class="intro-body">
-        <div class="intro-bio">
-          <template v-for="(block, blockIndex) in profile.bioBlocks" :key="blockIndex">
-            <p v-if="block.type === 'paragraph'" class="intro-description">
-              <template
-                v-for="(segment, segmentIndex) in block.segments"
-                :key="segmentIndex"
-              >
-                <span v-if="segment.type === 'text'">{{ segment.text }}</span>
-
-                <strong
-                  v-else-if="segment.type === 'strong'"
-                  class="intro-strong"
-                >{{ segment.text }}</strong>
-
-                <a
-                  v-else-if="segment.type === 'link'"
-                  :href="segment.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="intro-text-link"
-                >{{ segment.text }}</a>
-              </template>
-            </p>
-
-            <p
-              v-else-if="block.type === 'bullet'"
-              class="intro-description intro-bullet"
-            >
-              <span class="intro-bullet-marker">•</span>
-              <span class="intro-bullet-content">
-                <template
-                  v-for="(segment, segmentIndex) in block.segments"
-                  :key="segmentIndex"
-                >
-                  <span v-if="segment.type === 'text'">{{ segment.text }}</span>
-
-                  <strong
-                    v-else-if="segment.type === 'strong'"
-                    class="intro-strong"
-                  >{{ segment.text }}</strong>
-
-                  <a
-                    v-else-if="segment.type === 'link'"
-                    :href="segment.url"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="intro-text-link"
-                  >{{ segment.text }}</a>
-                </template>
-              </span>
-            </p>
-          </template>
-        </div>
+        <RichTextBlocks
+          :blocks="profile.bioBlocks"
+          wrapper-class="intro-bio"
+        />
 
         <p class="intro-links">
           <template v-for="(link, index) in profile.links" :key="`${link.label}-${index}`">

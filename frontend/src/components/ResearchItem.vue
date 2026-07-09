@@ -9,6 +9,7 @@ const props = defineProps<{
 const mediaRef = ref<HTMLElement | null>(null)
 const videoRef = ref<HTMLVideoElement | null>(null)
 const isTouchDevice = ref(false)
+const shouldLoadVideo = ref(false)
 const previewError = ref(false)
 const videoError = ref(false)
 const mobileAnimationError = ref(false)
@@ -30,6 +31,15 @@ const useMobileAnimation = computed(
   () => isTouchDevice.value && hasMobileAnimation.value,
 )
 
+const showPosterBeforeVideo = computed(
+  () =>
+    !useMobileAnimation.value &&
+    showVideo.value &&
+    !shouldLoadVideo.value &&
+    Boolean(props.item.previewImage?.trim()) &&
+    !previewError.value,
+)
+
 const showPreview = computed(
   () =>
     !useMobileAnimation.value &&
@@ -41,7 +51,7 @@ const showPreview = computed(
 const mediaLabel = computed(() => props.item.mediaLabel ?? 'Media preview')
 
 async function tryPlayVideo() {
-  if (!showVideo.value || useMobileAnimation.value) return
+  if (!showVideo.value || useMobileAnimation.value || !shouldLoadVideo.value) return
 
   await nextTick()
 
@@ -81,6 +91,11 @@ function onMobileAnimationError() {
 
 function onMediaTap() {
   if (useMobileAnimation.value) return
+
+  if (showVideo.value && !shouldLoadVideo.value) {
+    shouldLoadVideo.value = true
+  }
+
   void tryPlayVideo()
 }
 
@@ -89,6 +104,7 @@ function setupVideoObserver() {
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+          shouldLoadVideo.value = true
           void tryPlayVideo()
         } else if (!entry.isIntersecting) {
           pauseVideo()
@@ -109,7 +125,6 @@ onMounted(async () => {
   await nextTick()
 
   if (!useMobileAnimation.value) {
-    void tryPlayVideo()
     setupVideoObserver()
   }
 })
@@ -121,7 +136,13 @@ onBeforeUnmount(() => {
 })
 
 watch(showVideo, (value) => {
-  if (value && !useMobileAnimation.value) {
+  if (value && !useMobileAnimation.value && shouldLoadVideo.value) {
+    void tryPlayVideo()
+  }
+})
+
+watch(shouldLoadVideo, (value) => {
+  if (value && showVideo.value && !useMobileAnimation.value) {
     void tryPlayVideo()
   }
 })
@@ -136,7 +157,6 @@ watch(useMobileAnimation, (value) => {
   }
 
   if (showVideo.value && !observer) {
-    void tryPlayVideo()
     setupVideoObserver()
   }
 })
@@ -158,7 +178,7 @@ watch(useMobileAnimation, (value) => {
       />
 
       <video
-        v-else-if="showVideo"
+        v-else-if="showVideo && shouldLoadVideo"
         ref="videoRef"
         class="research-video research-video--direct"
         :src="item.demoVideo"
@@ -167,14 +187,14 @@ watch(useMobileAnimation, (value) => {
         muted
         playsinline
         loop
-        preload="auto"
+        preload="metadata"
         @canplay="tryPlayVideo"
         @loadedmetadata="tryPlayVideo"
         @error="onVideoError"
       />
 
       <img
-        v-else-if="showPreview"
+        v-else-if="showPosterBeforeVideo || showPreview"
         :src="item.previewImage"
         :alt="`${item.title} preview`"
         class="research-poster"

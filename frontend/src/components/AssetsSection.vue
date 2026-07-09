@@ -11,6 +11,11 @@ let animationFrameId = 0
 let resumeTimer: number | undefined
 let segmentWidth = 0
 let isUserInteracting = false
+let lastFrameTime = 0
+let scrollRemainder = 0
+
+const AUTO_SCROLL_SPEED = 40
+const MAX_FRAME_DELTA_MS = 64
 
 function onImageError(key: string) {
   imageErrors.value[key] = true
@@ -39,12 +44,27 @@ function normalizeScrollPosition() {
   }
 }
 
-function autoScroll() {
+function autoScroll(timestamp: number) {
   const container = trackWrapRef.value
 
+  if (lastFrameTime === 0) {
+    lastFrameTime = timestamp
+  }
+
+  let deltaTime = timestamp - lastFrameTime
+  lastFrameTime = timestamp
+  deltaTime = Math.min(deltaTime, MAX_FRAME_DELTA_MS)
+
   if (container && !isUserInteracting && segmentWidth > 0) {
-    container.scrollLeft += 0.35
-    normalizeScrollPosition()
+    const distance = (AUTO_SCROLL_SPEED * deltaTime) / 1000
+    scrollRemainder += distance
+
+    if (scrollRemainder >= 1) {
+      const scrollPixels = Math.floor(scrollRemainder)
+      container.scrollLeft += scrollPixels
+      scrollRemainder -= scrollPixels
+      normalizeScrollPosition()
+    }
   }
 
   animationFrameId = window.requestAnimationFrame(autoScroll)
@@ -52,6 +72,7 @@ function autoScroll() {
 
 function pauseAutoScroll() {
   isUserInteracting = true
+  lastFrameTime = 0
 
   if (resumeTimer) {
     window.clearTimeout(resumeTimer)
@@ -66,6 +87,7 @@ function scheduleResumeAutoScroll() {
 
   resumeTimer = window.setTimeout(() => {
     isUserInteracting = false
+    lastFrameTime = 0
     normalizeScrollPosition()
   }, 900)
 }
