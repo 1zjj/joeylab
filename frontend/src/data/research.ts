@@ -3,6 +3,7 @@ import { mediaPath } from '@/utils/mediaPath'
 export interface ResearchLink {
   label: string
   url: string
+  external?: boolean
 }
 
 export interface ResearchItem {
@@ -24,18 +25,12 @@ export const research: ResearchItem[] = [
     title: 'Semantic Navigation for Infrastructure Robots',
     authors: "Joey's Lab · Project Team",
     status: 'Project Prototype · 2026',
-    links: [
-      { label: 'Project Page', url: '#' },
-      { label: 'Paper', url: '#' },
-      { label: 'Code', url: '#' },
-      { label: 'Video', url: '#' },
-      { label: 'Summary', url: '#' },
-    ],
+    links: [{ label: 'Project Page', url: '#' }],
     description:
       'A research prototype exploring semantic mapping, visual grounding, LiDAR-camera fusion, and navigation in construction-like environments.',
-    previewImage: mediaPath('placeholders/research-semantic.jpg'),
-    desktopVideo: '',
-    mobileVideo: '',
+    previewImage: mediaPath('media/images/research/semantic-navigation-poster.webp'),
+    desktopVideo: mediaPath('media/videos/research/semantic-navigation-demo.mp4'),
+    mobileVideo: mediaPath('media/videos/research/semantic-navigation-demo-mobile.mp4'),
     mediaLabel: 'Media preview',
   },
   {
@@ -44,11 +39,11 @@ export const research: ResearchItem[] = [
     authors: "Joey's Lab · Project Team",
     status: 'Active Project · 2026',
     links: [
-      { label: 'Project Page', url: '#' },
-      { label: 'Paper', url: '#' },
-      { label: 'Code', url: '#' },
-      { label: 'Video', url: '#' },
-      { label: 'Summary', url: '#' },
+      {
+        label: 'Project Page',
+        url: `${import.meta.env.BASE_URL}#/research/kuka-construction`,
+        external: false,
+      },
     ],
     description:
       'A coordinated planning and control project for a gantry-based dual-arm KUKA construction robot system with 18-axis motion.',
@@ -62,13 +57,7 @@ export const research: ResearchItem[] = [
     title: 'Robotic Manipulation and Dexterous Operation',
     authors: "Joey's Lab · Project Team",
     status: 'Active Project · 2026',
-    links: [
-      { label: 'Project Page', url: '#' },
-      { label: 'Paper', url: '#' },
-      { label: 'Code', url: '#' },
-      { label: 'Video', url: '#' },
-      { label: 'Summary', url: '#' },
-    ],
+    links: [{ label: 'Paper', url: '#' }],
     description:
       'A manipulation project focusing on robotic arm control, manipulation primitives, task execution, and future integration with vision-language models.',
     previewImage: mediaPath('media/images/research/robotic-manipulation-poster.webp'),

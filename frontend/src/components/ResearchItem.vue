@@ -210,7 +210,11 @@ watch(isMobile, () => {
 
       <p class="research-links">
         <template v-for="(link, index) in item.links" :key="link.label">
-          <a :href="link.url" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+          <a
+            :href="link.url"
+            :target="link.external === false ? undefined : '_blank'"
+            :rel="link.external === false ? undefined : 'noopener noreferrer'"
+          >{{ link.label }}</a>
           <span v-if="index < item.links.length - 1"> / </span>
         </template>
       </p>
