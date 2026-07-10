@@ -565,25 +565,34 @@
   .asset-media {
     flex-shrink: 0;
     min-width: 0;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(35, 38, 42, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .asset-image {
     width: 100%;
-    aspect-ratio: 5 / 4;
-    object-fit: cover;
+    height: 100%;
+    object-fit: contain;
     object-position: center;
     display: block;
-    background: rgba(35, 38, 42, 0.04);
-    border: 1px solid rgba(35, 38, 42, 0.1);
+    border: none;
+    background: #fff;
   }
 
   .asset-image-placeholder {
     width: 100%;
-    aspect-ratio: 5 / 4;
+    height: 100%;
+    aspect-ratio: auto;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 13px;
+    background: #fff;
   }
 
   .asset-body {
@@ -772,12 +781,6 @@
     max-width: 320px;
   }
 
-  .asset-image,
-  .asset-image-placeholder {
-    aspect-ratio: unset;
-    height: 160px;
-  }
-
   .research-item {
     padding: 14px;
   }
@@ -804,11 +807,6 @@
   .intro-image,
   .intro-image-placeholder {
     max-width: 240px;
-  }
-
-  .asset-image,
-  .asset-image-placeholder {
-    height: 150px;
   }
 }
 
