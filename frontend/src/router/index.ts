@@ -2,6 +2,10 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import HomePage from '@/pages/HomePage.vue'
 import KukaConstructionPage from '@/pages/KukaConstructionPage.vue'
 
+if ('scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual'
+}
+
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
@@ -20,6 +24,25 @@ const router = createRouter({
       redirect: '/',
     },
   ],
+  scrollBehavior(to, _from, savedPosition) {
+    if (to.hash) {
+      return {
+        el: to.hash,
+        top: 80,
+        behavior: 'smooth',
+      }
+    }
+
+    if (savedPosition) {
+      return savedPosition
+    }
+
+    return {
+      top: 0,
+      left: 0,
+      behavior: 'auto',
+    }
+  },
 })
 
 export default router

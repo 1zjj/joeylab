@@ -231,6 +231,7 @@
     flex-wrap: wrap;
     gap: 0;
     margin: 10px 0 0;
+    font-size: 1.25em;
     line-height: 1.72;
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -250,8 +251,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 21px;
-    height: 21px;
+    width: 26px;
+    height: 26px;
     line-height: 1;
     text-decoration: none;
     vertical-align: middle;
@@ -263,15 +264,15 @@
   }
 
   .intro-link-icon {
-    width: 18px;
-    height: 18px;
+    width: 23px;
+    height: 23px;
     object-fit: contain;
     display: block;
   }
 
   .intro-link-sep {
     color: rgba(35, 38, 42, 0.4);
-    margin: 0 9px;
+    margin: 0 11px;
   }
 
   .intro-image-wrap {
@@ -727,17 +728,17 @@
   }
 
   .intro-link-sep {
-    margin: 0 7px;
+    margin: 0 9px;
   }
 
   .intro-icon-link {
-    width: 20px;
-    height: 20px;
+    width: 25px;
+    height: 25px;
   }
 
   .intro-link-icon {
-    width: 17px;
-    height: 17px;
+    width: 21px;
+    height: 21px;
   }
 
   .intro-image-wrap {
