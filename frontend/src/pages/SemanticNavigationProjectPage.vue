@@ -6,8 +6,8 @@ import { mediaPath } from '@/utils/mediaPath'
 const mainImage = mediaPath('media/images/research/semantic-navigation-main.jpg')
 const mapImage = mediaPath('media/images/research/semantic-navigation-map.jpg')
 const videoPoster = mediaPath('media/images/research/semantic-navigation-video-poster.jpg')
-const desktopVideo = mediaPath('media/videos/research/semantic-navigation-demo.mp4')
-const mobileVideo = mediaPath('media/videos/research/semantic-navigation-demo-mobile.mp4')
+const desktopVideo = mediaPath('media/videos/research/semantic-navigation-project-demo.mp4')
+const mobileVideo = mediaPath('media/videos/research/semantic-navigation-project-demo-mobile.mp4')
 
 const isMobile = ref(false)
 const videoRef = ref<HTMLVideoElement | null>(null)
