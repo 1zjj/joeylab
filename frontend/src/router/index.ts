@@ -1,6 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import HomePage from '@/pages/HomePage.vue'
 import KukaConstructionPage from '@/pages/KukaConstructionPage.vue'
+import SemanticNavigationProjectPage from '@/pages/SemanticNavigationProjectPage.vue'
 
 if ('scrollRestoration' in window.history) {
   window.history.scrollRestoration = 'manual'
@@ -18,6 +19,11 @@ const router = createRouter({
       path: '/research/kuka-construction',
       name: 'kuka-construction',
       component: KukaConstructionPage,
+    },
+    {
+      path: '/research/semantic-navigation',
+      name: 'semantic-navigation-project',
+      component: SemanticNavigationProjectPage,
     },
     {
       path: '/:pathMatch(.*)*',

@@ -46,7 +46,13 @@ export const research: ResearchItem[] = [
     title: 'Semantic Navigation for Infrastructure Robots',
     authors: "Joey's Lab · Project Team",
     status: 'Project Prototype · 2026',
-    links: [{ label: 'Project Page', url: '#' }],
+    links: [
+      {
+        label: 'Project Page',
+        url: `${import.meta.env.BASE_URL}#/research/semantic-navigation`,
+        external: false,
+      },
+    ],
     description:
       'A research prototype exploring semantic mapping, visual grounding, LiDAR-camera fusion, and navigation in construction-like environments.',
     previewImage: mediaPath('media/images/research/semantic-navigation-poster.webp'),

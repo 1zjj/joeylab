@@ -851,6 +851,21 @@
 
 .kuka-project-subtitle {
   font-size: 1.2rem;
+  font-style: normal;
+  margin: 0 0 12px;
+  color: #2b2b2b;
+}
+
+.kuka-project-eyebrow {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #2b2b2b;
+}
+
+.kuka-project-tagline {
+  font-size: 1.2rem;
   font-style: italic;
   margin: 0 0 28px;
   color: #2b2b2b;
@@ -882,8 +897,52 @@
 .kuka-project-hero {
   width: 100%;
   display: block;
-  margin: 28px 0 56px;
+  margin: 28px 0 12px;
   border-radius: 2px;
+}
+
+.kuka-project-figure {
+  margin: 0 0 56px;
+}
+
+.kuka-project-caption {
+  margin: 0.75rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(35, 38, 42, 0.72);
+}
+
+.kuka-project-supporting-media {
+  margin-bottom: 56px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+.kuka-project-media-card {
+  margin: 0;
+  min-width: 0;
+}
+
+.kuka-project-media-visual {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(35, 38, 42, 0.12);
+  background: #f7f7f7;
+  border-radius: 2px;
+}
+
+.kuka-project-media-visual img,
+.kuka-project-media-visual video,
+.kuka-project-media-fill {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  background: #f7f7f7;
 }
 
 .kuka-project-part-title {
@@ -1043,6 +1102,11 @@
     grid-template-columns: 1fr;
     gap: 28px;
     margin-bottom: 56px;
+  }
+
+  .kuka-project-supporting-media {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 
   .kuka-project-embodied {
